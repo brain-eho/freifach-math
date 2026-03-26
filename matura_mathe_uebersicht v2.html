@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matura Mathematik – Übersicht</title>
+
+<!-- ============================================================
+     STYLES
+     Zum Auslagern: Inhalt in styles.css kopieren,
+     dann ersetzen durch: <link rel="stylesheet" href="styles.css">
+     ============================================================ -->
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-size-base: 14px;
+  --scale: 1;
+  --fs:      calc(var(--font-size-base) * var(--scale));
+  --fs-sm:   calc(11.5px * var(--scale));
+  --fs-xs:   calc(11px   * var(--scale));
+  --fs-mono: calc(12px   * var(--scale));
+  --color-bg:           #f5f4f0;
+  --color-surface:      #ffffff;
+  --color-border:       #e8e7e0;
+  --color-border-sec:   #d0cfc8;
+  --color-text:         #1a1a18;
+  --color-text-sec:     #555550;
+  --color-text-muted:   #888880;
+  --color-accent:       #534AB7;
+  --color-accent-bg:    #EEEDFE;
+  --color-formula-bg:   #f5f4f0;
+  --color-recipe-bg:    #fff8ec;
+  --color-recipe-border:#e0a020;
+  --color-tip-bg:       #edf7f0;
+  --color-tip-border:   #2a9a58;
+  --color-warn-bg:      #fff0f0;
+  --color-warn-border:  #cc4444;
+  --radius-card: 10px;
+  --radius-box:  7px;
+}
+
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; background: var(--color-bg); color: var(--color-text); font-size: var(--fs); line-height: 1.55; }
+
+/* Header */
+.header { padding: 20px 24px 0; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.header-left h1 { font-size: calc(var(--fs) * 1.4); font-weight: 600; }
+.header-left p  { font-size: var(--fs-sm); color: var(--color-text-muted); margin-top: 2px; }
+
+/* Size control */
+.size-control { display: flex; align-items: center; gap: 8px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 6px 12px; flex-shrink: 0; }
+.size-control label { font-size: var(--fs-xs); color: var(--color-text-muted); white-space: nowrap; }
+.size-btn { background: none; border: 1px solid var(--color-border); border-radius: 5px; width: 28px; height: 28px; cursor: pointer; font-size: 16px; color: var(--color-text-sec); display: flex; align-items: center; justify-content: center; transition: background .1s; font-family: inherit; }
+.size-btn:hover { background: var(--color-accent-bg); color: var(--color-accent); }
+.size-display { font-size: var(--fs-xs); color: var(--color-text-sec); min-width: 36px; text-align: center; font-weight: 600; }
+
+/* Tabs */
+.tabs { display: flex; gap: 2px; padding: 16px 24px 0; border-bottom: 1px solid var(--color-border-sec); flex-wrap: wrap; }
+.tab { padding: 9px 16px; font-size: calc(var(--fs) * 0.93); font-weight: 500; cursor: pointer; color: var(--color-text-muted); background: transparent; border: none; border-bottom: 2.5px solid transparent; transition: all .15s; border-radius: 6px 6px 0 0; }
+.tab.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+.tab:hover:not(.active) { color: var(--color-text); background: var(--color-accent-bg); }
+
+/* Panels */
+.panel { display: none; padding: 22px 24px 48px; }
+.panel.active { display: block; }
+
+/* Sections */
+.section { margin-bottom: 28px; }
+.section-title { font-size: var(--fs-xs); font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 12px; padding-bottom: 5px; border-bottom: 1px solid var(--color-border); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.card { background: var(--color-surface); border-radius: var(--radius-card); padding: 15px 17px; border: 1px solid var(--color-border); }
+.card.wide { grid-column: 1 / -1; }
+.card-title { font-size: calc(var(--fs) * 0.95); font-weight: 600; color: var(--color-text); margin-bottom: 10px; }
+
+/* Formula box */
+.formula-box { background: var(--color-formula-bg); border-radius: var(--radius-box); padding: 11px 14px; margin-top: 8px; font-family: 'SFMono-Regular','Consolas','Liberation Mono',monospace; font-size: var(--fs-mono); color: var(--color-text); line-height: 1.9; border-left: 3px solid var(--color-accent); white-space: normal; }
+
+/* Recipe box (gold) */
+.recipe-box { background: var(--color-recipe-bg); border-radius: var(--radius-box); padding: 11px 14px; margin-top: 8px; font-family: 'SFMono-Regular','Consolas','Liberation Mono',monospace; font-size: var(--fs-mono); color: var(--color-text); line-height: 1.9; border-left: 3px solid var(--color-recipe-border); white-space: normal; }
+.recipe-label { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: var(--fs-xs); font-weight: 700; color: var(--color-recipe-border); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 6px; }
+
+/* Tip box (green) */
+.tip-box { background: var(--color-tip-bg); border-radius: var(--radius-box); padding: 10px 14px; margin-top: 8px; font-size: var(--fs-sm); color: var(--color-text-sec); line-height: 1.7; border-left: 3px solid var(--color-tip-border); }
+.tip-box strong { color: var(--color-tip-border); }
+
+/* Warning box (red) */
+.warn-box { background: var(--color-warn-bg); border-radius: var(--radius-box); padding: 10px 14px; margin-top: 8px; font-size: var(--fs-sm); color: var(--color-text-sec); line-height: 1.7; border-left: 3px solid var(--color-warn-border); }
+.warn-box strong { color: var(--color-warn-border); }
+
+/* Note */
+.note { font-size: var(--fs-sm); color: var(--color-text-muted); margin-top: 8px; font-style: italic; line-height: 1.5; }
+
+/* Lists */
+.card ul { padding-left: 18px; margin-top: 4px; }
+.card li { font-size: calc(var(--fs) * 0.93); color: var(--color-text-sec); line-height: 1.8; }
+.card li b { color: var(--color-text); font-weight: 600; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th { font-size: var(--fs-xs); font-weight: 700; color: var(--color-text-muted); text-align: left; padding: 7px 10px; border-bottom: 1.5px solid var(--color-border-sec); text-transform: uppercase; letter-spacing: .04em; }
+td { font-size: calc(var(--fs) * 0.93); padding: 7px 10px; color: var(--color-text-sec); border-bottom: 1px solid var(--color-border); vertical-align: top; line-height: 1.55; }
+td:first-child { color: var(--color-text); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafaf8; }
+
+/* Vector notation */
+.v { display: inline-block; position: relative; padding-top: 0.6em; line-height: 1; font-style: normal; }
+.v::before { content: '⟶'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); font-size: 0.58em; line-height: 1; color: var(--color-accent); }
+
+/* Start page tiles */
+.home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+.home-tile { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 20px 18px; cursor: pointer; transition: all .15s; text-decoration: none; display: block; }
+.home-tile:hover { border-color: var(--color-accent); background: var(--color-accent-bg); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(83,74,183,.1); }
+.home-tile-icon  { font-size: 28px; margin-bottom: 10px; }
+.home-tile-title { font-size: calc(var(--fs) * 1.0); font-weight: 600; color: var(--color-text); margin-bottom: 4px; }
+.home-tile-desc  { font-size: var(--fs-sm); color: var(--color-text-muted); line-height: 1.5; }
+.home-intro { font-size: calc(var(--fs) * 1.0); color: var(--color-text-sec); max-width: 600px; line-height: 1.7; margin-top: 8px; }
+.home-intro b { color: var(--color-text); font-weight: 600; }
+
+/* Placeholder */
+.placeholder { text-align: center; padding: 60px 24px; color: var(--color-text-muted); }
+.placeholder-icon { font-size: 40px; margin-bottom: 12px; }
+.placeholder h2 { font-size: calc(var(--fs) * 1.1); font-weight: 500; color: var(--color-text-sec); margin-bottom: 6px; }
+.placeholder p  { font-size: var(--fs-sm); }
+
+/* Print */
+@media print {
+  .size-control { display: none; }
+  .tab { display: none; }
+  .tab.active { display: inline-block; color: #000; font-weight: 700; }
+  .panel { display: block !important; page-break-before: always; }
+  .panel:first-of-type { page-break-before: auto; }
+  body { background: white; }
+  .card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Mathematik – Matura Übersicht</h1>
+    <p>Gymnasium · Freifachkurs Maturavorbereitung</p>
+  </div>
+  <div class="size-control">
+    <label>Schrift</label>
+    <button class="size-btn" onclick="changeSize(-1)">−</button>
+    <span class="size-display" id="sizeDisplay">100%</span>
+    <button class="size-btn" onclick="changeSize(+1)">+</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('start',this)">🏠 Start</button>
+  <button class="tab" onclick="showTab('basics',this)">Basale Kompetenzen</button>
+  <button class="tab" onclick="showTab('allerlei',this)">Allerlei</button>
+  <button class="tab" onclick="showTab('analysis',this)">Analysis</button>
+  <button class="tab" onclick="showTab('geometrie',this)">Geometrie &amp; Vektoren</button>
+  <button class="tab" onclick="showTab('stochastik',this)">Stochastik</button>
+  <button class="tab" onclick="showTab('rechner',this)">Taschenrechner</button>
+</div>
+
+
+<!-- ══ START ══ -->
+<div id="start" class="panel active">
+  <p class="home-intro">Willkommen zur <b>Mathe-Übersicht für die Maturavorbereitung</b>.<br>Wähle ein Thema oder navigiere direkt über die Tabs oben.</p>
+  <div class="home-grid">
+    <a class="home-tile" onclick="showTab('basics',document.querySelectorAll('.tab')[1])">
+      <div class="home-tile-icon">🧱</div>
+      <div class="home-tile-title">Basale Kompetenzen</div>
+      <div class="home-tile-desc">Bruchrechnen, Potenzen, Gleichungen, Funktionsbegriff</div>
+    </a>
+    <a class="home-tile" onclick="showTab('allerlei',document.querySelectorAll('.tab')[2])">
+      <div class="home-tile-icon">📐</div>
+      <div class="home-tile-title">Allerlei</div>
+      <div class="home-tile-desc">Exponential- &amp; Logarithmusfunktionen, Folgen &amp; Reihen, Trigonometrie</div>
+    </a>
+    <a class="home-tile" onclick="showTab('analysis',document.querySelectorAll('.tab')[3])">
+      <div class="home-tile-icon">📈</div>
+      <div class="home-tile-title">Analysis</div>
+      <div class="home-tile-desc">Ableiten, Integrieren, Kurvendiskussion, Optimierung</div>
+    </a>
+    <a class="home-tile" onclick="showTab('geometrie',document.querySelectorAll('.tab')[4])">
+      <div class="home-tile-icon">📦</div>
+      <div class="home-tile-title">Geometrie &amp; Vektoren</div>
+      <div class="home-tile-desc">Vektoren, Geraden, Ebenen, Volumina</div>
+    </a>
+    <a class="home-tile" onclick="showTab('stochastik',document.querySelectorAll('.tab')[5])">
+      <div class="home-tile-icon">🎲</div>
+      <div class="home-tile-title">Stochastik</div>
+      <div class="home-tile-desc">Kombinatorik, Wahrscheinlichkeit, Binomialverteilung</div>
+    </a>
+    <a class="home-tile" onclick="showTab('rechner',document.querySelectorAll('.tab')[6])">
+      <div class="home-tile-icon">🔢</div>
+      <div class="home-tile-title">Taschenrechner</div>
+      <div class="home-tile-desc">Tipps &amp; Tricks — kommt bald</div>
+    </a>
+  </div>
+</div>
+
+
+<!-- ══ BASALE KOMPETENZEN ══ -->
+<div id="basics" class="panel">
+
+  <div class="section">
+    <div class="section-title">Bruchrechnen</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Addition &amp; Subtraktion</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept</span>Gleicher Nenner → Zähler addieren/subtrahieren<br>Verschiedene Nenner → Hauptnenner (kgV) bestimmen</div>
+        <div class="formula-box">a/b + c/d = (a·d + c·b) / (b·d)<br><br>Bsp: 1/3 + 1/4 = 4/12 + 3/12 = 7/12</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Multiplikation &amp; Division</div>
+        <div class="formula-box">Mult:  a/b · c/d = (a·c) / (b·d)<br><br>Div:   a/b ÷ c/d = a/b · d/c<br>       ↳ Kehrwert des zweiten Bruchs!<br><br>Bsp: 2/3 ÷ 4/5 = 2/3 · 5/4 = 10/12 = 5/6</div>
+        <div class="warn-box"><strong>Achtung:</strong> Niemals Nenner addieren!<br>a/b + c/b ≠ (a+c)/(b+b)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Kürzen &amp; Terme vereinfachen</div>
+        <div class="formula-box">Zähler und Nenner durch ggT dividieren:<br>12/18 → ggT = 6 → 2/3<br><br>Terme kürzen (nur gemeinsame Faktoren!):<br>  3x<sup>2</sup> / 6x  =  x/2</div>
+        <div class="warn-box"><strong>Achtung:</strong> (x+2)/(x+2) = 1 ✓<br>aber: (x<sup>2</sup>+2)/x ≠ x+2 ✗</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Terme mit Potenzen vereinfachen</div>
+        <div class="formula-box">4<sup>(3/2)</sup> · (1/3) · (1/3<sup>(1/3)</sup>)<br><br>Schritt 1: 4<sup>(3/2)</sup> = (√4)<sup>3</sup> = 2<sup>3</sup> = 8<br>Schritt 2: 8 · (1/3) · 3<sup>(−1/3)</sup><br>         = 8 / (3 · 3<sup>(1/3)</sup>)<br>         = 8 / 3<sup>(4/3)</sup></div>
+        <p class="note">Solche Warm-Up-Aufgaben kommen häufig als Einstieg vor dem Integrieren</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Potenzen &amp; Wurzeln</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Potenzgesetze</div>
+        <div class="formula-box">a<sup>m</sup> · a<sup>n</sup>  =  a<sup>(m+n)</sup><br>a<sup>m</sup> / a<sup>n</sup>  =  a<sup>(m−n)</sup><br>(a<sup>m</sup>)<sup>n</sup>   =  a<sup>(m·n)</sup><br>(a·b)<sup>n</sup>  =  a<sup>n</sup> · b<sup>n</sup><br>a<sup>0</sup>       =  1          (a ≠ 0)<br>a<sup>(−n)</sup>    =  1/a<sup>n</sup><br>a<sup>(1/n)</sup>   =  ⁿ√a<br>a<sup>(m/n)</sup>  =  ⁿ√(a<sup>m</sup>)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Wurzelgesetze</div>
+        <div class="formula-box">√(a·b)  =  √a · √b<br>√(a/b)  =  √a / √b<br><br>Rationalisieren:<br>  1/√a  =  √a / a<br><br>Binomische Ergänzung:<br>  1/(√a−√b) = (√a+√b)/(a−b)</div>
+        <div class="warn-box"><strong>Häufiger Fehler!</strong><br>√a + √b ≠ √(a+b)<br>Bsp: √9 + √16 = 7, aber √25 = 5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Gleichungen lösen</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Lineare Gleichungen</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept</span>1) Klammern auflösen<br>2) x-Terme auf eine Seite, Zahlen auf die andere<br>3) Durch Koeffizient von x dividieren</div>
+        <div class="formula-box">Bsp: 3(x+2) = 2x − 1<br>  3x + 6 = 2x − 1<br>  x = −7</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quadratische Gleichungen</div>
+        <div class="formula-box">ax<sup>2</sup> + bx + c = 0<br><br>Lösungsformel:<br>  x = (−b ± √(b<sup>2</sup>−4ac)) / (2a)<br><br>Diskriminante D = b<sup>2</sup>−4ac:<br>  D &gt; 0  →  2 Lösungen<br>  D = 0  →  1 Lösung (Doppelwurzel)<br>  D &lt; 0  →  keine reelle Lösung</div>
+        <div class="tip-box"><strong>Tipp:</strong> Kein konstantes Glied → x ausklammern: x·(...) = 0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Substitution bei versteckten quadratischen Gl.</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept</span>Form: f(u)<sup>2</sup> + p·f(u) + q = 0<br>→ y = f(u) einsetzen, quadratisch lösen,<br>→ dann rücksubstituieren</div>
+        <div class="formula-box">Bsp: 9<sup>x</sup> − 10·3<sup>x</sup> + 9 = 0<br>  y = 3<sup>x</sup>:<br>  y<sup>2</sup> − 10y + 9 = 0<br>  y = 1 oder y = 9<br>  → x = 0 oder x = 2</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Ungleichungen</div>
+        <div class="formula-box">Wie Gleichung lösen, aber:<br>Mult./Div. mit negativer Zahl<br>→ Ungleichungszeichen dreht sich!<br><br>Bsp: −2x &gt; 6  →  x &lt; −3<br><br>Graphisch: y = x<sup>2</sup>−8x+12 ≤ 0<br>  → NST: x=2 und x=6<br>  → Lösung: 2 ≤ x ≤ 6</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Funktionen – Grundbegriffe</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Was ist eine Funktion?</div>
+        <ul>
+          <li>Jedem x-Wert wird <b>genau ein</b> y-Wert zugeordnet</li>
+          <li><b>Definitionsbereich D:</b> alle erlaubten x-Werte</li>
+          <li><b>Wertebereich W:</b> alle möglichen y-Werte</li>
+        </ul>
+        <div class="formula-box">Einschränkungen:<br>  Nenner ≠ 0:  1/(x−2) → D = ℝ\{2}<br>  Wurzel ≥ 0:  √(x−3) → D = [3,∞)<br>  Logarithmus &gt; 0: ln(x) → D = (0,∞)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Symmetrie erkennen</div>
+        <div class="formula-box">Achsensymmetrie (y-Achse):<br>  f(−x) = f(x)<br>  → nur gerade Exponenten: x<sup>2</sup>, x<sup>4</sup>, ...<br><br>Punktsymmetrie (Ursprung):<br>  f(−x) = −f(x)<br>  → nur ungerade Exponenten: x, x<sup>3</sup>, ...<br><br>Bsp: f(x) = x<sup>3</sup> − 2x  →  punktsymm. ✓</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══ ALLERLEI ══ -->
+<div id="allerlei" class="panel">
+
+  <div class="section">
+    <div class="section-title">Exponential- &amp; Logarithmusfunktionen</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Exponentielles Wachstum / Zerfall</div>
+        <div class="formula-box">f(t) = a · b<sup>t</sup>     oder     f(t) = a · e<sup>(kt)</sup><br><br>b &gt; 1  →  Wachstum<br>0 &lt; b &lt; 1  →  Zerfall<br><br>Verdopplungszeit:   b<sup>T</sup> = 2    →  T = log(2) / log(b)<br>Halbwertszeit:      b<sup>T</sup> = 0.5  →  T = log(0.5) / log(b)</div>
+        <p class="note">Bsp: 18 000 · r<sup>6</sup> = 24 819 → r = (24819/18000)<sup>(1/6)</sup> ≈ 1.055 → p = 5.5%</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Logarithmengesetze</div>
+        <div class="formula-box">log_a(x·y)  =  log_a(x) + log_a(y)<br>log_a(x/y)  =  log_a(x) − log_a(y)<br>log_a(x<sup>n</sup>)  =  n · log_a(x)<br><br>Basiswechsel:  log_a(b) = log(b)/log(a)<br><br>Exponentialgleichung:<br>  a<sup>x</sup> = b  →  x = log(b)/log(a)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Folgen &amp; Reihen</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Arithmetische Folge (AF)</div>
+        <div class="formula-box">Explizit:   a_n = a_1 + (n−1) · d<br>Summe:      S_n = n/2 · (a_1 + a_n)<br><br>d = konstante Differenz</div>
+        <p class="note">Bsp: 6, 9, 12, ... → d = 3; a_n = 3 + 3n</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Geometrische Folge (GF)</div>
+        <div class="formula-box">Explizit:   a_n = a_1 · q<sup>(n−1)</sup><br>Summe:      S_n = a_1 · (q<sup>n</sup>−1) / (q−1)<br>Unendlich:  S∞  = a_1 / (1−q)   [|q| &lt; 1]<br><br>q = konstanter Quotient</div>
+        <p class="note">S∞ z.B. für alternierende Reihen oder Zick-Zack-Wege</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Zinszinsformel</div>
+        <div class="formula-box">K_n = K_0 · r<sup>n</sup>       r = 1 + p/100<br><br>r = (K_n / K_0)<sup>(1/n)</sup><br>p = (r − 1) · 100</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Trigonometrie</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Sinus, Kosinus, Tangens</div>
+        <div class="formula-box">sin(α) = Gegenkathete / Hypotenuse<br>cos(α) = Ankathete   / Hypotenuse<br>tan(α) = Gegenkathete / Ankathete<br>       = sin(α) / cos(α)<br><br>Merkhilfe: <b>SOH-CAH-TOA</b></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Wichtige Winkelwerte</div>
+        <table>
+          <tr><th>Winkel</th><th>sin</th><th>cos</th><th>tan</th></tr>
+          <tr><td>0°</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>30°</td><td>1/2</td><td>√3/2</td><td>1/√3</td></tr>
+          <tr><td>45°</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+          <tr><td>60°</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+          <tr><td>90°</td><td>1</td><td>0</td><td>—</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Sinussatz &amp; Kosinussatz</div>
+        <div class="formula-box">Sinussatz:<br>  a/sin(α) = b/sin(β) = c/sin(γ)<br>  ↳ Winkel + gegenüberl. Seite bekannt<br><br>Kosinussatz:<br>  a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − 2bc·cos(α)<br>  ↳ 3 Seiten oder 2 Seiten + eingeschl. Winkel</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Eigenschaften der Winkelfunktionen</div>
+        <div class="formula-box">Periode:  sin, cos: 2π (360°) | tan: π (180°)<br><br>NST von sin(x): x = k·π<br>NST von cos(x): x = π/2 + k·π<br><br>Symmetrie:<br>  sin: punktsymm. zum Ursprung<br>  cos: achsensymm. zur y-Achse<br><br>cos(180°−α) = −cos(α)<br>sin(180°−α) =  sin(α)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Trigonometrische Gleichungen lösen</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept</span>1) Auf sin(x)=a oder cos(x)=a bringen<br>2) x₁ = arcsin(a) bzw. arccos(a)<br>3) Alle Lösungen im gesuchten Bereich<br>   (Periodizität beachten!)</div>
+        <div class="formula-box">Bsp: cos(x) = 0.5<br>  x₁ = 60°,  x₂ = 300°<br>  allg.: x = ±60° + k·360°</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══ ANALYSIS ══ -->
+<div id="analysis" class="panel">
+
+  <div class="section">
+    <div class="section-title">Ableitungsregeln</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Rezept: Ableiten (Potenzregel)</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept</span>f(x) = a · x<sup>q</sup>   →   f'(x) = q · a · x<sup>(q−1)</sup></div>
+        <div class="warn-box"><strong>Spezialfälle (auswendig!):</strong><br>f(x) = c → f'(x) = 0<br>f(x) = e<sup>x</sup> → f'(x) = e<sup>x</sup><br>f(x) = ln(x) → f'(x) = 1/x<br>f(x) = sin(x) → f'(x) = cos(x)<br>f(x) = cos(x) → f'(x) = −sin(x)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Ableitungstabelle</div>
+        <table>
+          <tr><th>f(x)</th><th>f'(x)</th></tr>
+          <tr><td>x<sup>n</sup></td><td>n·x<sup>(n−1)</sup></td></tr>
+          <tr><td>e<sup>x</sup></td><td>e<sup>x</sup></td></tr>
+          <tr><td>ln(x)</td><td>1/x</td></tr>
+          <tr><td>sin(x)</td><td>cos(x)</td></tr>
+          <tr><td>cos(x)</td><td>−sin(x)</td></tr>
+          <tr><td>1/x</td><td>−1/x<sup>2</sup></td></tr>
+          <tr><td>√x</td><td>1/(2√x)</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Produkt-, Quotienten- und Kettenregel</div>
+        <div class="formula-box">Produktregel:<br>  (f·g)' = f'·g + f·g'<br><br>Quotientenregel:<br>  (f/g)' = (f'·g − f·g') / g<sup>2</sup><br><br>Kettenregel:<br>  [f(g(x))]' = f'(g(x)) · g'(x)<br>  ↳ äussere × innere Ableitung<br><br>Bsp: (x<sup>2</sup>+1)<sup>5</sup>  →  5·(x<sup>2</sup>+1)<sup>4</sup>·2x</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Höhere Ableitungen (Bsp)</div>
+        <div class="formula-box">f(x)    = 2x<sup>4</sup> + x<sup>3</sup> + 16<br>f'(x)   = 8x<sup>3</sup> + 3x<sup>2</sup><br>f''(x)  = 24x<sup>2</sup> + 6x<br>f'''(x) = 48x + 6<br>f''''(x)= 48<br>f'''''(x)= 0</div>
+        <p class="note">Grad-n-Polynom → nach n Ableitungen immer 0</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Kurvendiskussion</div>
+    <div class="cards">
+      <div class="card wide">
+        <div class="card-title">Cheat Sheet: Extremal-, Wende- und Sattelpunkte</div>
+        <table>
+          <tr><th>Eigenschaft</th><th>Notwendige Bedingung</th><th>Hinreichende Bedingung</th><th>Merkhilfe</th></tr>
+          <tr><td>Hochpunkt (HOP)</td><td>f'(x₀) = 0</td><td>f''(x₀) &lt; 0</td><td>«weint» ∩, fällt danach</td></tr>
+          <tr><td>Tiefpunkt (TIP)</td><td>f'(x₀) = 0</td><td>f''(x₀) &gt; 0</td><td>«lacht» ∪, steigt danach</td></tr>
+          <tr><td>Wendepunkt (WEP)</td><td>f''(x₀) = 0</td><td>f'''(x₀) ≠ 0</td><td>Krümmung wechselt</td></tr>
+          <tr><td>Sattelpunkt (SAP)</td><td>f'(x₀)=0 und f''(x₀)=0</td><td>f'''(x₀) ≠ 0</td><td>WEP mit waagr. Tangente</td></tr>
+          <tr><td>Linkskrümmung</td><td>—</td><td>f''(x) &gt; 0</td><td>«lacht» ∪</td></tr>
+          <tr><td>Rechtskrümmung</td><td>—</td><td>f''(x) &lt; 0</td><td>«weint» ∩</td></tr>
+        </table>
+        <p class="note">Vorgehen: 1) f'=0 lösen → Kandidaten &nbsp; 2) f'' einsetzen → HOP/TIP &nbsp; 3) Falls f''=0: f''' prüfen → WEP/SAP</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Vollständige Kurvendiskussion – Schritte</div>
+        <ul>
+          <li><b>Definitionsbereich:</b> Nenner ≠ 0, Wurzel ≥ 0, ln &gt; 0</li>
+          <li><b>Symmetrie:</b> f(−x) = f(x) achsensym.; f(−x) = −f(x) punktsym.</li>
+          <li><b>Nullstellen:</b> f(x) = 0</li>
+          <li><b>Extrema:</b> f'=0, f'' einsetzen</li>
+          <li><b>Wendepunkte:</b> f''=0, f'''≠0</li>
+          <li><b>Grenzwerte:</b> lim für x→±∞</li>
+          <li><b>Graph skizzieren</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Tangente &amp; Schnittwinkel</div>
+        <div class="formula-box">Tangentengl. in x₀:<br>  y = f'(x₀)·(x−x₀) + f(x₀)<br><br>Schnittwinkel zweier Kurven:<br>  tan(φ) = |m₁−m₂| / |1+m₁·m₂|</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Optimierungsaufgaben</div>
+        <ul>
+          <li><b>Zielfunktion</b> aufstellen</li>
+          <li><b>Nebenbedingung</b> einsetzen → 1 Variable</li>
+          <li>f'=0 lösen, f'' prüfen</li>
+          <li>Randwerte prüfen!</li>
+        </ul>
+        <p class="note">Bsp: Quader max. Volumen aus 120 cm Draht → V(c) aufstellen, V'(c)=0</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Integralrechnung</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Rezept: Integrieren (Potenzregel)</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept</span>∫ a·x<sup>q</sup> dx  =  (1/(q+1)) · a · x<sup>(q+1)</sup> + C<br><br>Bsp: ∫ 5x<sup>2</sup> dx = (5/3)·x<sup>3</sup> + C</div>
+        <div class="warn-box"><strong>Spezialfälle (auswendig!):</strong><br>∫ 1/x dx = ln|x| + C  (nicht x<sup>0</sup>/0!)<br>∫ e<sup>x</sup> dx = e<sup>x</sup> + C<br>∫ sin(x) dx = −cos(x) + C<br>∫ cos(x) dx = sin(x) + C<br>+ C beim unbestimmten Integral nie vergessen!</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Stammfunktionen – Tabelle</div>
+        <div class="formula-box">∫ x<sup>n</sup> dx     = x<sup>(n+1)</sup>/(n+1) + C<br>∫ 1/x dx    = ln|x| + C<br>∫ e<sup>x</sup> dx    = e<sup>x</sup> + C<br>∫ sin(x) dx = −cos(x) + C<br>∫ cos(x) dx =  sin(x) + C<br>∫ √x dx     = (2/3)·x<sup>(3/2)</sup> + C<br>∫ 1/x<sup>2</sup> dx   = −1/x + C</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Unbestimmtes vs. bestimmtes Integral</div>
+        <div class="formula-box">Unbestimmt (Stammfunktion):<br>  ∫ f(x) dx = F(x) + C<br><br>Bestimmt (eine Zahl!):<br>  ∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</div>
+        <div class="tip-box"><strong>Wichtiger Unterschied:</strong> Das bestimmte Integral kann negativ sein (Fläche unter x-Achse zählt negativ). Die geometrische Fläche ist immer positiv → Beträge addieren!</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Flächen berechnen</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept: Fläche Kurve–x-Achse</span>1) Nullstellen von f bestimmen<br>2) Vorzeichen in jedem Abschnitt prüfen<br>3) Teilintegrale getrennt berechnen<br>4) Beträge addieren</div>
+        <div class="recipe-box"><span class="recipe-label">Rezept: Fläche zwischen zwei Kurven</span>1) Schnittpunkte: f(x) = g(x)<br>2) A = ∫<sub>a</sub><sup>b</sup> |f(x)−g(x)| dx</div>
+        <p class="note">Bsp (AB1): Fläche von y=x·(x−1) und x-Achse → NST bei 0,1 → ∫<sub>0</sub><sup>1</sup> |x(x−1)| dx = 1/6</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Knifflige Integranden vereinfachen</div>
+        <div class="formula-box">Vor dem Integrieren umformen!<br><br>2/x<sup>2</sup>       = 2·x<sup>(−2)</sup>    → ∫ = −2/x + C<br>2√x         = 2·x<sup>(1/2)</sup>   → ∫ = (4/3)x<sup>(3/2)</sup> + C<br>2x<sup>(−1)</sup>/(3·√x) = (2/3)·x<sup>(−3/2)</sup> → ∫ = (−4/3)x<sup>(−1/2)</sup> + C</div>
+        <div class="tip-box"><strong>Tipp:</strong> Immer zuerst in die Form a·x<sup>q</sup> bringen, dann Rezept anwenden.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Integrale kombinieren</div>
+        <div class="formula-box">∫<sub>a</sub><sup>b</sup> f dx + ∫<sub>b</sub><sup>c</sup> f dx = ∫<sub>a</sub><sup>c</sup> f dx<br><br>∫<sub>a</sub><sup>b</sup>(f+g)dx = ∫<sub>a</sub><sup>b</sup>f dx + ∫<sub>a</sub><sup>b</sup>g dx<br><br>∫<sub>a</sub><sup>a</sup> f dx = 0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Physik-Anwendung: Integral als Aufsammeln</div>
+        <div class="formula-box">Geschwindigkeit v(t) → Weg s:<br>  s = ∫<sub>t₁</sub><sup>t₂</sup> v(t) dt<br><br>Bsp (freier Fall): v(t) = 9.81t<br>  s(3) = ∫<sub>0</sub><sup>3</sup> 9.81t dt<br>       = [4.905t<sup>2</sup>]<sub>0</sub><sup>3</sup> = 44.1 m<br><br>Wachstum: w(t) = 0.0001·t<sup>2</sup><br>  ΔL = ∫<sub>0</sub><sup>365</sup> 0.0001·t<sup>2</sup> dt</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══ GEOMETRIE ══ -->
+<div id="geometrie" class="panel">
+
+  <div class="section">
+    <div class="section-title">Vektoren – Grundoperationen</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Betrag, Skalarprodukt, Winkel</div>
+        <div class="formula-box">|<span class="v">a</span>| = sqrt(a₁<sup>2</sup>+a₂<sup>2</sup>+a₃<sup>2</sup>)<br><br><span class="v">a</span>·<span class="v">b</span> = a₁b₁+a₂b₂+a₃b₃<br><br>cos(φ) = (<span class="v">a</span>·<span class="v">b</span>) / (|<span class="v">a</span>|·|<span class="v">b</span>|)<br><br>Senkrecht: <span class="v">a</span>·<span class="v">b</span> = 0<br>Kollinear:  <span class="v">a</span> = k·<span class="v">b</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Wichtige Konstruktionen</div>
+        <div class="formula-box">Mittelpunkt M:<br>  <span class="v">OM</span> = (<span class="v">OA</span>+<span class="v">OB</span>)/2<br><br>Parallelogramm ABCD, Punkt D:<br>  <span class="v">OD</span> = <span class="v">OA</span>+<span class="v">OC</span>−<span class="v">OB</span><br><br>Spiegelung von P an Z:<br>  <span class="v">OP'</span> = 2·<span class="v">OZ</span>−<span class="v">OP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Geraden im Raum</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Geradengleichung (Parameterform)</div>
+        <div class="formula-box"><span class="v">r</span> = <span class="v">OA</span> + t·<span class="v">AB</span><br>     ↑           ↑<br>Stützvektor  Richtungsvektor<br><br>Punkt prüfen:<br>1) Ansatz: Punkt = <span class="v">OA</span>+t·<span class="v">AB</span><br>2) t aus einer Komponente<br>3) In andere 2 einsetzen<br>4) Konsistent? → liegt drauf</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Gegenseitige Lage zweier Geraden</div>
+        <table>
+          <tr><th>Lage</th><th>Erkennungszeichen</th></tr>
+          <tr><td>Identisch</td><td>Richtungen kollinear + Stützpunkt liegt auf g₂</td></tr>
+          <tr><td>Parallel</td><td>Richtungen kollinear, Stützpunkt nicht auf g₂</td></tr>
+          <tr><td>Schneidend</td><td>LGS lösbar, alle 3 Gl. erfüllt</td></tr>
+          <tr><td>Windschief</td><td>LGS nicht lösbar, nicht kollinear</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Spurpunkte</div>
+        <div class="formula-box">Grundriss (z=0): z=0 → t → x,y<br>Aufriss  (x=0): x=0 → t → y,z<br>Seitenriss(y=0): y=0 → t → x,z</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Ebenen im Raum</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Parameterform → Koordinatenform</div>
+        <div class="formula-box"><span class="v">r</span> = <span class="v">OA</span>+s·<span class="v">u</span>+t·<span class="v">v</span>  →  ax+by+cz+d=0<br><br>Normalvektor <span class="v">n</span>=(a,b,c) ⊥ Ebene<br>Umrechnung: s,t durch LGS eliminieren</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Punkt auf Ebene / Schnitt Gerade–Ebene</div>
+        <div class="formula-box">Punkt P auf Ebene:<br>  Koordinaten in ax+by+cz+d=0<br>  → ergibt 0? → liegt drauf<br><br>Schnitt Gerade–Ebene:<br>  Geradenparameter einsetzen → t<br>  → t in Geradengl. → Schnittpunkt</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Volumina</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Körperformeln</div>
+        <div class="formula-box">Pyramide/Kegel: V = (1/3)·G·h<br>Zylinder:       V = π·r<sup>2</sup>·h<br>Quader:         V = a·b·c<br>Kugel:          V = (4/3)·π·r<sup>3</sup><br><br>G = Grundfläche, h = senkreche Höhe</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══ STOCHASTIK ══ -->
+<div id="stochastik" class="panel">
+
+  <div class="section">
+    <div class="section-title">Kombinatorik</div>
+    <div class="cards">
+      <div class="card wide">
+        <table>
+          <tr><th>Typ</th><th>Formel</th><th>Reihenf.?</th><th>Wdh.?</th><th>Beispiel</th></tr>
+          <tr><td>Variation mit Wdh.</td><td>n<sup>k</sup></td><td>ja</td><td>ja</td><td>4-stelliger PIN: 10<sup>4</sup></td></tr>
+          <tr><td>Variation ohne Wdh.</td><td>n!/(n−k)!</td><td>ja</td><td>nein</td><td>Podest aus 9: 9·8·7</td></tr>
+          <tr><td>Permutation</td><td>n!</td><td>ja</td><td>nein</td><td>8 Personen: 8! = 40 320</td></tr>
+          <tr><td>Perm. mit Wdh.</td><td>n!/(n₁!·n₂!·…)</td><td>ja</td><td>ja</td><td>10 Tulpen 5r,3w,2p: 10!/(5!3!2!)</td></tr>
+          <tr><td>Kombination o.Wdh.</td><td>C(n,k)=n!/(k!(n−k)!)</td><td>nein</td><td>nein</td><td>Lotto 6/49: C(49,6)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Wahrscheinlichkeit</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Grundregeln</div>
+        <div class="formula-box">Laplace: P(A) = günstig/möglich<br><br>P(A∪B) = P(A)+P(B)−P(A∩B)<br>P(A∪B) = P(A)+P(B)  [disjunkt]<br><br>P(A∩B) = P(A)·P(B)  [unabhängig]<br><br>P(Ā) = 1−P(A)<br>← «mindestens 1» immer so!</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Baumdiagramm</div>
+        <ul>
+          <li><b>Pfadregel:</b> P(Pfad) = Produkt der Einzelwahrsch.</li>
+          <li><b>Summenregel:</b> P(Ereignis) = Summe günstiger Pfade</li>
+          <li><b>Mit Zurücklegen:</b> p konstant</li>
+          <li><b>Ohne Zurücklegen:</b> p ändert sich</li>
+        </ul>
+        <div class="tip-box"><strong>Tipp:</strong> «mindestens 1» → 1−P(keines)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Binomialverteilung</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Formel &amp; Voraussetzungen</div>
+        <div class="formula-box">• n unabh. Versuche, p konstant, 2 Ausgänge<br><br>P(X=k) = C(n,k)·p<sup>k</sup>·(1−p)<sup>(n−k)</sup><br><br>P(X≤k): kumuliert addieren<br>P(X≥k) = 1−P(X≤k−1)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Erwartungswert &amp; Streuung</div>
+        <div class="formula-box">μ = n·p<br>σ = sqrt(n·p·(1−p))<br><br>E(X) = Σ xᵢ·P(X=xᵢ)<br><br>Faires Spiel: E(Gewinn) = 0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Mindestanzahl für P ≥ p₀</div>
+        <div class="formula-box">1−(1−p)<sup>n</sup> ≥ p₀<br>→ n ≥ log(1−p₀)/log(1−p)<br>(Achtung: Zeichen dreht sich!)</div>
+        <p class="note">Bsp: p=1/9, p₀=97.5% → n≥log(0.025)/log(8/9)≈31.3 → n=32</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Beschreibende Statistik</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Kenngrössen</div>
+        <div class="formula-box">Mittelwert: x̄ = (1/n)·Σ(nᵢ·mᵢ)<br><br>Median: mittlerer Wert (geordnet)<br>(gerade Anzahl → Mittel der 2 mittleren)<br><br>Relative Häufigkeit: h = nᵢ/n</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══ TASCHENRECHNER ══ -->
+<div id="rechner" class="panel">
+  <div class="placeholder">
+    <div class="placeholder-icon">🔢</div>
+    <h2>Taschenrechner-Tipps</h2>
+    <p>Dieser Bereich ist noch leer — hier kommen bald Tipps &amp; Tricks.</p>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     Zum Auslagern: Inhalt in scripts.js kopieren,
+     dann ersetzen durch: <script src="scripts.js"></script>
+     ============================================================ -->
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+const SIZE_STEPS = [75, 85, 100, 115, 130, 150];
+let sizeIndex = 2;
+
+function applySize(index) {
+  sizeIndex = Math.max(0, Math.min(SIZE_STEPS.length - 1, index));
+  document.documentElement.style.setProperty('--scale', SIZE_STEPS[sizeIndex] / 100);
+  document.getElementById('sizeDisplay').textContent = SIZE_STEPS[sizeIndex] + '%';
+  try { localStorage.setItem('maturaFontSizeIndex', sizeIndex); } catch(e) {}
+}
+function changeSize(delta) { applySize(sizeIndex + delta); }
+
+(function() {
+  try {
+    const s = localStorage.getItem('maturaFontSizeIndex');
+    if (s !== null) applySize(parseInt(s, 10));
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
